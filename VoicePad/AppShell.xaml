@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="VoicePad.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:VoicePad.View"
+    Shell.FlyoutBehavior="Disabled">
+
+    <ShellContent
+        Title="Voice Pad"
+        Shell.NavBarIsVisible="True"
+        ContentTemplate="{DataTemplate local:VoicePadPage}"
+        Route="VoicePadPage.View"/>
+
+</Shell>

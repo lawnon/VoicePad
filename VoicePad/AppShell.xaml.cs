@@ -1,0 +1,13 @@
+﻿using VoicePad.View;
+
+namespace VoicePad;
+
+public partial class AppShell : Shell
+{
+	public AppShell()
+	{
+		InitializeComponent();
+
+		Routing.RegisterRoute(nameof(NotePage), typeof(NotePage));
+	}
+}

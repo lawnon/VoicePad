@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:model="clr-namespace:VoicePad.Model"
+             xmlns:viewModel="clr-namespace:VoicePad.ViewModel"
+             x:DataType="viewModel:VoicePadViewModel"
+             Title="{Binding Title}"
+             x:Class="VoicePad.View.VoicePadPage">
+
+    <Grid ColumnDefinitions="*"
+          ColumnSpacing="5"
+          RowDefinitions="*"
+          RowSpacing="0"
+          BackgroundColor="AliceBlue">
+
+        <RefreshView IsRefreshing="{Binding IsLoading}"
+                     Command="{Binding LoadNotesCommand}">
+
+
+
+            <CollectionView BackgroundColor="Transparent"
+                        ItemsSource="{Binding Notes}"
+                        SelectionMode="None">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="model:Note">
+                        <Grid Padding="10">
+                            <Frame HeightRequest="125"
+                               Padding="0"
+                               IsEnabled="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=IsNotBusy}">
+
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer CommandParameter="{Binding .}"
+                                                      Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=GotoNoteCommand}"/>
+                                </Frame.GestureRecognizers>
+
+
+                                <Grid Padding="5"
+                                  ColumnSpacing="5"
+                                  ColumnDefinitions="75,*"
+                                  RowDefinitions="0.625*, 0.125*, 0.25*">
+
+
+
+                                    <Image Source="{Binding Image}"
+                                       Aspect="AspectFill"
+                                       Background="{x:StaticResource Secondary}"
+                                       Grid.Column="0"
+                                       Grid.RowSpan="3"/>
+
+                                    <Label Grid.Column="1" Grid.Row="0" Text="{Binding Titel}" FontSize="20" BackgroundColor="AliceBlue"/>
+                                    <Label Grid.Column="1" Grid.Row="1" Text="{Binding TimeStamp, StringFormat='Created:    {0}'}" FontSize="11" BackgroundColor="Azure"/>
+                                    <Label Grid.Column="1" Grid.Row="2" Text="{Binding Discription}" FontSize="12" BackgroundColor="Transparent"/>
+
+                                </Grid>
+                            </Frame>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+        </RefreshView>
+
+        <Button Text="Create Note" 
+                Command="{Binding LoadNotesCommand}"
+                IsEnabled="{Binding IsNotBusy}"
+                BackgroundColor="{x:StaticResource Secondary}"
+                VerticalOptions="EndAndExpand"
+                HorizontalOptions="CenterAndExpand" 
+                HeightRequest="50"
+                WidthRequest="200"
+                Margin="8"
+                CornerRadius="50"/>
+    </Grid>
+</ContentPage>

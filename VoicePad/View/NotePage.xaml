@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:model="clr-namespace:VoicePad.Model"
+             xmlns:viewModel="clr-namespace:VoicePad.ViewModel"
+             x:DataType="viewModel:NoteViewModel"
+             x:Class="VoicePad.View.NotePage"
+             Title="{Binding Note.Titel}">
+
+    <Grid ColumnDefinitions="*,*"
+          ColumnSpacing="5"
+          RowDefinitions="*,Auto"
+          RowSpacing="0"
+          BackgroundColor="AliceBlue">
+
+        <Editor BackgroundColor="LightSalmon"
+                Grid.Row="0"
+                Grid.Column="0"
+                Grid.ColumnSpan="2"
+                IsReadOnly="True">
+            
+        </Editor>
+        
+        <Button Text="New Note" 
+                IsEnabled="{Binding IsNotBusy}"
+                BackgroundColor="{x:StaticResource Secondary}"
+                Margin="8"
+                Grid.Row="1"/>
+                <!--Command="{Binding LoadNotesCommand}"-->
+
+        <Button Text="Save"
+                IsEnabled="{Binding IsNotBusy }"
+                BackgroundColor="{x:StaticResource Secondary}"
+                Margin="8"
+                Grid.Row="1"
+                Grid.Column="1"/>
+                <!--Command="{Binding SaveNoteCommand}"-->
+
+        <ActivityIndicator IsVisible="{Binding IsBusy}"
+                           IsRunning="{Binding IsBusy}"
+                           HorizontalOptions="FillAndExpand"
+                           VerticalOptions="CenterAndExpand"
+                           Grid.ColumnSpan="2"
+                           Grid.RowSpan="2"/>
+    </Grid>
+</ContentPage>
