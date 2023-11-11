@@ -7,69 +7,65 @@
              Title="{Binding Title}"
              x:Class="VoicePad.View.VoicePadPage">
 
-    <Grid ColumnDefinitions="*"
-          ColumnSpacing="5"
-          RowDefinitions="*"
-          RowSpacing="0"
-          BackgroundColor="AliceBlue">
+    <RefreshView IsRefreshing="{Binding IsLoading}"
+                 Command="{Binding LoadNotesCommand}"
+                 BackgroundColor="LightGreen">
 
-        <RefreshView IsRefreshing="{Binding IsLoading}"
-                     Command="{Binding LoadNotesCommand}">
+        <Grid ColumnDefinitions="*"
+              ColumnSpacing="5"
+              RowDefinitions="*"
+              RowSpacing="0"
+              BackgroundColor="AliceBlue">
 
+            <CollectionView BackgroundColor="red"
+                            ItemsSource="{Binding Notes}"
+                            SelectionMode="None">
 
-
-            <CollectionView BackgroundColor="Transparent"
-                        ItemsSource="{Binding Notes}"
-                        SelectionMode="None">
 
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="model:Note">
-                        <Grid Padding="10">
-                            <Frame HeightRequest="125"
-                               Padding="0"
-                               IsEnabled="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=IsNotBusy}">
+                        <Grid Padding="1">
+                            <Frame HeightRequest="100"
+                                   Padding="0"
+                                   IsEnabled="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=IsNotBusy}">
 
                                 <Frame.GestureRecognizers>
                                     <TapGestureRecognizer CommandParameter="{Binding .}"
                                                       Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=GotoNoteCommand}"/>
                                 </Frame.GestureRecognizers>
 
-
                                 <Grid Padding="5"
-                                  ColumnSpacing="5"
-                                  ColumnDefinitions="75,*"
-                                  RowDefinitions="0.625*, 0.125*, 0.25*">
+                                      ColumnSpacing="5"
+                                      ColumnDefinitions="60,*"
+                                      RowDefinitions="0.3*, 0.2*, 0.2*">
 
+                                    <Image Source="note_text_svgrepo_com.png"
+                                           Aspect="AspectFit"
+                                           Grid.Column="0"
+                                           Grid.RowSpan="3"/>
 
-
-                                    <Image Source="{Binding Image}"
-                                       Aspect="AspectFill"
-                                       Background="{x:StaticResource Secondary}"
-                                       Grid.Column="0"
-                                       Grid.RowSpan="3"/>
-
-                                    <Label Grid.Column="1" Grid.Row="0" Text="{Binding Titel}" FontSize="20" BackgroundColor="AliceBlue"/>
-                                    <Label Grid.Column="1" Grid.Row="1" Text="{Binding TimeStamp, StringFormat='Created:    {0}'}" FontSize="11" BackgroundColor="Azure"/>
-                                    <Label Grid.Column="1" Grid.Row="2" Text="{Binding Discription}" FontSize="12" BackgroundColor="Transparent"/>
+                                    <Label Padding="5" Grid.Column="1" Grid.Row="0" Text="{Binding Titel}" FontSize="18" BackgroundColor="AliceBlue"/>
+                                    <Label Padding="5" Grid.Column="1" Grid.Row="1" Text="{Binding TimeStamp, StringFormat='Modified:    {0}'}" FontSize="11" BackgroundColor="AliceBlue"/>
+                                    <Label Padding="5" Grid.Column="1" Grid.Row="2" Text="{Binding Discription}" FontSize="12" BackgroundColor="Transparent"/>
 
                                 </Grid>
                             </Frame>
                         </Grid>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
-
             </CollectionView>
-        </RefreshView>
 
-        <Button Text="Create Note" 
-                Command="{Binding LoadNotesCommand}"
+            <Button Text="Create Note" 
+                Command="{Binding GotoNoteCommand}"
                 IsEnabled="{Binding IsNotBusy}"
-                BackgroundColor="{x:StaticResource Secondary}"
+                BackgroundColor="{x:StaticResource Primary}"
                 VerticalOptions="EndAndExpand"
                 HorizontalOptions="CenterAndExpand" 
-                HeightRequest="50"
+                HeightRequest="60"
                 WidthRequest="200"
                 Margin="8"
-                CornerRadius="50"/>
-    </Grid>
+                CornerRadius="20"/>
+
+        </Grid>
+    </RefreshView>
 </ContentPage>

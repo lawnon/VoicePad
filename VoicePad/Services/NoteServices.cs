@@ -27,16 +27,17 @@ public class NoteServices
 
         foreach (var file in fileList)
         {
+            var timestamp = File.GetLastWriteTime(file);
             using var stream = new StreamReader(file);
             var titel = await stream.ReadLineAsync();
             await stream.ReadBlockAsync(buffer, 0, buffer.Length);
 
             noteList.Add(new Note()
             {
-                
                 Path = file,
                 Titel = titel?.Trim(),
-                Discription = new string(buffer)?.Trim()
+                Discription = new string(buffer)?.Trim(),
+                TimeStamp = timestamp.ToString()
             });
 
             await stream.BaseStream.FlushAsync();
@@ -58,6 +59,15 @@ public class NoteServices
     public async Task SaveNote(string fileContent)
     {
         await SaveNote($"{dataDir}/VoicePad_{noteList.Count}", fileContent);
+    }
+
+    public async Task<string> LoadNoteContent(string filePath)
+    {
+        if (!File.Exists(filePath))
+            return null;
+
+        using var stream = new StreamReader(filePath);
+        return await stream.ReadToEndAsync();
     }
 
     public bool DeleteNote(string filePath)

@@ -7,20 +7,20 @@
 public class Note
 {
     #region private members
-    private readonly int _hashID;
-    private readonly string _timeStamp;
+    readonly int _hashID;
 
-    private string _path;
-    private string _titel = "";
-    private string _image;
-    private string _discription;
+    string _path;
+    string _titel = "";
+    string _image;
+    string _discription;
+    string _timeStamp;
     #endregion
 
     /// <summary>
     /// Instancetiats a new <see cref="Note"/> class
     /// With out any Parameters initialisation
     /// </summary>
-    public Note() { _timeStamp = DateTime.Now.ToString(); }
+    public Note() { }
 
     /// <summary>
     /// Instancetiats a new <see cref="Note"/> class
@@ -54,8 +54,8 @@ public class Note
 
     public int HashID { get { return _hashID; } }
     public string Path { get { return _path; } set { _path = value; } }
-    public string Titel { get { return _titel; } set { _titel = value; } }
+    public string Titel { get { return _titel; } set { _titel = value; } } 
     public string Image { get { return _image; } set { _image = value; } }
     public string Discription { get { return _discription; } set { _discription = value; } }
-    public string TimeStamp { get { return _timeStamp; } }
+    public string TimeStamp { get { return _timeStamp; } set { _timeStamp = value; } }
 }

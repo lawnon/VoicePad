@@ -4,14 +4,19 @@ namespace VoicePad.View;
 
 public partial class  NotePage: ContentPage
 {
-	public NotePage(NoteViewModel viewModel)
+    NoteViewModel _viewModel;
+
+    public NotePage(NoteViewModel viewModel)
 	{
 		InitializeComponent();
-		BindingContext = viewModel;
+        _viewModel = viewModel;
+		BindingContext = _viewModel;
 	}
 
     protected override void OnNavigatedTo(NavigatedToEventArgs args)
     {
         base.OnNavigatedTo(args);
+
+        _viewModel.LoadNoteContentCommand.Execute(this);
     }
 }

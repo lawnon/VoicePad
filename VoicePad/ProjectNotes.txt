@@ -3,4 +3,4 @@ Voice Pad Project Notes
 
 Bugfix: 
 ========
-Andriod: Double Click on Note list Frame causes double Routing to Page by Shell.
+Andriod:

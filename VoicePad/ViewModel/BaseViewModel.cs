@@ -54,4 +54,14 @@ public class BaseViewModel : INotifyPropertyChanged
     {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
+
+    public async Task HandleException(
+        Exception ex, 
+        string title = "Error", 
+        string cancel = "OK")
+    {
+        Debug.WriteLine(ex);
+        await Shell.Current.DisplayAlert(
+            title, $"Unable to Save Notes to Device [{ex.Message}]", cancel);
+    }
 }

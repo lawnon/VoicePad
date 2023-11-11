@@ -7,40 +7,50 @@
              x:Class="VoicePad.View.NotePage"
              Title="{Binding Note.Titel}">
 
-    <Grid ColumnDefinitions="*,*"
+    <Grid ColumnDefinitions="*,*,*"
           ColumnSpacing="5"
-          RowDefinitions="*,Auto"
+          RowDefinitions="0.9*,0.1*"
           RowSpacing="0"
           BackgroundColor="AliceBlue">
 
-        <Editor BackgroundColor="LightSalmon"
+        <Editor Text="{Binding Content }"
+                BackgroundColor="Beige"
                 Grid.Row="0"
                 Grid.Column="0"
-                Grid.ColumnSpan="2"
-                IsReadOnly="True">
-            
-        </Editor>
-        
-        <Button Text="New Note" 
-                IsEnabled="{Binding IsNotBusy}"
-                BackgroundColor="{x:StaticResource Secondary}"
-                Margin="8"
-                Grid.Row="1"/>
-                <!--Command="{Binding LoadNotesCommand}"-->
+                Grid.ColumnSpan="3"
+                IsReadOnly="{Binding IsReadOnly}">
 
-        <Button Text="Save"
-                IsEnabled="{Binding IsNotBusy }"
-                BackgroundColor="{x:StaticResource Secondary}"
+        </Editor>
+
+        <Button Text="Save" 
+                IsEnabled="{Binding IsNotBusy}"
+                BackgroundColor="{x:StaticResource Primary}"
+                Command="{Binding SaveNoteCommand}"
                 Margin="8"
                 Grid.Row="1"
-                Grid.Column="1"/>
-                <!--Command="{Binding SaveNoteCommand}"-->
+                Grid.Column="0"/>
 
+        <ImageButton Source="voice_recorder_svgrepo_com.svg"
+                     IsEnabled="{Binding IsNotBusy }"
+                     Command="{Binding VoiceToTextCommand}"
+                     Margin="8"
+                     Grid.Row="1"
+                     Grid.Column="1"/>
+
+        <Button Text="Edit" 
+                IsEnabled="{Binding IsNotBusy}"
+                Command="{Binding ToggelEditCommand}"
+                BackgroundColor="{x:StaticResource Primary}"
+                Margin="8"
+                Grid.Row="1"
+                Grid.Column="2"/>
+        
         <ActivityIndicator IsVisible="{Binding IsBusy}"
                            IsRunning="{Binding IsBusy}"
                            HorizontalOptions="FillAndExpand"
                            VerticalOptions="CenterAndExpand"
                            Grid.ColumnSpan="2"
                            Grid.RowSpan="2"/>
+        
     </Grid>
 </ContentPage>
