@@ -1,3 +1,4 @@
+using System.Collections;
 using VoicePad.Model;
 using VoicePad.Services;
 using VoicePad.View;
@@ -6,25 +7,41 @@ namespace VoicePad.ViewModel;
 
 public class VoicePadViewModel : BaseViewModel
 {
-    NoteServices noteService;
+    NoteServices _noteService;
+    Note _selectedNote = null;
+
+    public Note SelectedNote
+    {
+        get => _selectedNote;
+        set
+        {
+            if (_selectedNote != value)
+            {
+                _selectedNote = value;
+                OnPropertyChanged();
+            }
+        }
+    }
+
     public ObservableCollection<Note> Notes { get; } = new();
-
-    public Command GotoNoteCommand { get; }
-
-    public Command LoadNotesCommand { get; }    
-
-    public Command DeleteNoteCommand { get; }
 
     public VoicePadViewModel(NoteServices service)
     {
         Title = "VoicePad Home";
-        noteService = service;
+        _noteService = service;
 
         GotoNoteCommand = new Command<Note>(async (note) => await GotoNoteAsync(note));
         LoadNotesCommand = new Command(async () => await LoadNotesAsync());
-
-        LoadNotesCommand.Execute(this);
+        SelectNoteCommand = new Command<Note>((note) => SelectNote(note));
     }
+
+    public Command GotoNoteCommand { get; }
+
+    public Command LoadNotesCommand { get; }
+
+    public Command OnSwipeCommand { get; }
+
+    public Command SelectNoteCommand { get; }
 
     async Task GotoNoteAsync(Note note)
     {
@@ -47,10 +64,13 @@ public class VoicePadViewModel : BaseViewModel
 
     async Task LoadNotesAsync()
     {
+        if (IsBusy is true)
+            return;
+
         try
         {
             IsBusy = true;
-            var notes = await noteService.LoadNotes();
+            var notes = await _noteService.LoadNotes();
 
             if (Notes.Count != 0)
                 Notes.Clear();
@@ -71,25 +91,26 @@ public class VoicePadViewModel : BaseViewModel
         }
     }
 
-    void DeleteNote(string path)
+    async Task OnSwipedAsync(Note note)
     {
-        if (IsBusy)
+        if (IsBusy is true)
             return;
-
         try
         {
             IsBusy = true;
-            noteService.DeleteNote(path);
         }
-        catch(Exception ex)
+        catch (Exception ex)
         {
-            Debug.WriteLine(ex);
-            Shell.Current.DisplayAlert(
-                "Error", $"Unable to Delete Note [{ex.Message}]", "OK");
+            await HandleException(ex);
         }
         finally
         {
             IsBusy = false;
         }
+    }
+
+    void SelectNote(Note note)
+    {
+        SelectedNote = note;
     }
 }

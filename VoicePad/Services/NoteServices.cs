@@ -28,7 +28,8 @@ public class NoteServices
         foreach (var file in fileList)
         {
             var timestamp = File.GetLastWriteTime(file);
-            using var stream = new StreamReader(file);
+            //using var stream = new StreamReader(file);
+            using var stream = Fil
             var titel = await stream.ReadLineAsync();
             await stream.ReadBlockAsync(buffer, 0, buffer.Length);
 
@@ -47,18 +48,23 @@ public class NoteServices
         return noteList;
     }
 
+    public async Task SaveNote(string fileContent)
+    {
+        string fileName = $"VoicePad_{DateTime.Now.ToString()
+            .Replace('/', '_')
+            .Replace(' ', '@')
+            .Replace(':', '_')}.vpd";
+
+        await SaveNote($"{dataDir}/{fileName}", fileContent);
+    }
+
     public async Task SaveNote(string filePath, string fileContent, bool append = false)
     {
         using var stream = new StreamWriter(filePath, append);
         await stream.WriteAsync(fileContent);
 
-        stream.BaseStream.Flush();
+        await stream.BaseStream.FlushAsync();
         stream.Close();
-    }
-
-    public async Task SaveNote(string fileContent)
-    {
-        await SaveNote($"{dataDir}/VoicePad_{noteList.Count}", fileContent);
     }
 
     public async Task<string> LoadNoteContent(string filePath)
@@ -67,7 +73,11 @@ public class NoteServices
             return null;
 
         using var stream = new StreamReader(filePath);
-        return await stream.ReadToEndAsync();
+        var content = await stream.ReadToEndAsync();
+        stream.BaseStream.Flush();
+        stream.Close();
+
+        return content;
     }
 
     public bool DeleteNote(string filePath)
@@ -75,10 +85,22 @@ public class NoteServices
         if (File.Exists(filePath))
         {
             File.Delete(filePath);
-            
+
             return true;
         }
 
         return false;
+    }
+
+    FileStream GetStream(string filePath, int iterations = 5, int inteval = 100)
+    {
+        for (int i = 0; i < iterations; i++)
+        {
+            var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read);
+
+            if (stream.CanRead)
+                return stream;
+        }
+        return null;
     }
 }

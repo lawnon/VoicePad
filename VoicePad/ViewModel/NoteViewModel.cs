@@ -6,8 +6,11 @@ namespace VoicePad.ViewModel;
 [QueryProperty("Note", "Note")]
 public class NoteViewModel : BaseViewModel
 {
-    NoteServices noteService;
-    bool _isReadOnly;
+    Color _editColor = Colors.Transparent;
+    NoteServices _noteService;
+    bool _isReadOnly = true;
+    double _buttonHeight;
+    string _editText = "Edit";
     string _content;/* = @"Just Testing my Writing Skills
                     the diesel engine, named after Rudolf Diesel, is an internal combustion engine 
                     in which ignition of the fuel is caused by the elevated temperature of the air 
@@ -31,22 +34,34 @@ public class NoteViewModel : BaseViewModel
     public Command SaveNoteCommand { get; }
     public Command VoiceToTextCommand { get; }
     public Command LoadNoteContentCommand { get; }
-    public Command ToggelEditCommand { get; }
+    public Command ToggelEditorCommand { get; }
+    public Command DeleteNoteCommand { get; }
 
     public NoteViewModel(NoteServices service)
     {
         Title = "VoicePad Note";
-        noteService = service;
+        _noteService = service;
 
-        SaveNoteCommand = new Command<string>(async (content) => await SaveNoteAsync(content));
+        SaveNoteCommand = new Command(async () => await SaveNoteAsync());
         VoiceToTextCommand = new Command(async () => await VoiceToTextAsync());
         LoadNoteContentCommand = new Command(async () => await LoadNoteContentAsync());
-        ToggelEditCommand = new Command(() => { IsReadOnly = !IsReadOnly; });
-
-        IsReadOnly = true;
+        DeleteNoteCommand = new Command(async () => await DeleteNote());
+        ToggelEditorCommand = new Command(ToggelEditor);
     }
 
     public Note Note { get; set; }
+
+    public Color EditColor
+    {
+        get => _editColor;
+        set
+        {
+            if (_editColor == value)
+                return;
+            _editColor = value;
+            OnPropertyChanged();
+        }
+    }
 
     public bool IsReadOnly
     {
@@ -57,6 +72,32 @@ public class NoteViewModel : BaseViewModel
                 return;
             _isReadOnly = value;
             OnPropertyChanged();
+        }
+    }
+
+    public double ButtonHeight
+    {
+        get => _buttonHeight;
+        set
+        {
+            if (_buttonHeight != value)
+            {
+                _buttonHeight = value;
+                OnPropertyChanged();
+            }
+        }
+    }
+
+    public string Edit
+    {
+        get => _editText;
+        set
+        {
+            if (_editText != value)
+            {
+                _editText = value;
+                OnPropertyChanged();
+            }
         }
     }
 
@@ -72,7 +113,7 @@ public class NoteViewModel : BaseViewModel
         }
     }
 
-    async Task SaveNoteAsync(string content)
+    async Task SaveNoteAsync()
     {
         if (IsBusy)
             return;
@@ -80,7 +121,19 @@ public class NoteViewModel : BaseViewModel
         try
         {
             IsBusy = true;
-            await noteService.SaveNote(content);
+
+            if (Note.Path is null)
+            {
+                if (Content is not null)
+                {
+                    await _noteService.SaveNote(Content);
+                }
+            }
+            else
+            {
+                await _noteService.SaveNote(Note.Path, Content);
+            }
+
         }
         catch (Exception ex)
         {
@@ -120,7 +173,7 @@ public class NoteViewModel : BaseViewModel
         try
         {
             IsBusy = true;
-            Content = await noteService.LoadNoteContent(Note.Path);
+            Content = await _noteService.LoadNoteContent(Note.Path);
 
         }
         catch (Exception ex)
@@ -133,4 +186,42 @@ public class NoteViewModel : BaseViewModel
         }
     }
 
+    async Task DeleteNote()
+    {
+        if (IsBusy)
+            return;
+
+        try
+        {
+            IsBusy = true;
+            if (Note.Path is not null)
+                _noteService.DeleteNote(Note.Path);
+
+            await Shell.Current.GoToAsync("../");
+        }
+        catch (Exception ex)
+        {
+            Debug.WriteLine(ex);
+            await Shell.Current.DisplayAlert(
+                "Error", $"Unable to Delete Note [{ex.Message}]", "OK");
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    void ToggelEditor()
+    {
+        if (IsReadOnly)
+        {
+            IsReadOnly = false;
+            EditColor = Colors.Beige;
+        }
+        else
+        {
+            IsReadOnly = true;
+            EditColor = Colors.Transparent;
+        }
+    }
 }

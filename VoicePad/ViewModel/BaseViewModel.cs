@@ -14,10 +14,11 @@ public class BaseViewModel : INotifyPropertyChanged
         get => title;
         set
         {
-            if (title == value)
-                return;
-            title = value;
-            OnPropertyChanged();
+            if (title != value)
+            {
+                title = value;
+                OnPropertyChanged();
+            }
         }
     }
 
@@ -26,11 +27,12 @@ public class BaseViewModel : INotifyPropertyChanged
         get => isBusy;
         set
         {
-            if (isBusy == value)
-                return;
-            isBusy = value;
-            OnPropertyChanged();
-            OnPropertyChanged(nameof(IsNotBusy));
+            if (isBusy != value)
+            {
+                isBusy = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(IsNotBusy));
+            }
         }
     }
 
@@ -41,23 +43,24 @@ public class BaseViewModel : INotifyPropertyChanged
         get => isLoading;
         set
         {
-            if (isLoading == value)
-                return;
-            isLoading = value;
-            OnPropertyChanged();
+            if (isLoading != value)
+            {
+                isLoading = value;
+                OnPropertyChanged();
+            }
         }
     }
 
     public event PropertyChangedEventHandler PropertyChanged;
 
-    public void OnPropertyChanged([CallerMemberName]string name = null)
+    public void OnPropertyChanged([CallerMemberName] string name = null)
     {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
     }
 
     public async Task HandleException(
-        Exception ex, 
-        string title = "Error", 
+        Exception ex,
+        string title = "Error",
         string cancel = "OK")
     {
         Debug.WriteLine(ex);

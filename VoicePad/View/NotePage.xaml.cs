@@ -19,4 +19,18 @@ public partial class  NotePage: ContentPage
 
         _viewModel.LoadNoteContentCommand.Execute(this);
     }
+
+    protected override void OnSizeAllocated(double width, double height)
+    {
+        base.OnSizeAllocated(width, height);
+
+        _viewModel.ButtonHeight = height * 0.07;
+    }
+
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+
+        _viewModel.SaveNoteCommand.Execute(this);
+    }
 }

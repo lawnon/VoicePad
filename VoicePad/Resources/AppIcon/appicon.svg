@@ -1,4 +1,80 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<svg width="456" height="456" viewBox="0 0 456 456" version="1.1" xmlns="http://www.w3.org/2000/svg">
-    <rect x="0" y="0" width="456" height="456" fill="#512BD4" />
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 512 512"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.3 (0e150ed6c4, 2023-07-21)"
+   sodipodi:docname="voice_pad_logo_v2.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="0.5"
+     inkscape:cx="61"
+     inkscape:cy="287"
+     inkscape:window-width="2560"
+     inkscape:window-height="1009"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1">
+    <linearGradient
+       id="swatch10"
+       inkscape:swatch="solid">
+      <stop
+         style="stop-color:#009dff;stop-opacity:1;"
+         offset="0"
+         id="stop10" />
+    </linearGradient>
+  </defs>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="matrix(1.9979274,0,0,1.9780188,-42.524931,-116.58566)"
+     style="display:inline">
+    <rect
+       style="display:inline;fill:#1e7fc9;fill-opacity:1;stroke-width:0.272391"
+       id="rect5"
+       width="256.26605"
+       height="258.84628"
+       x="21.284523"
+       y="58.94062" />
+    <text
+       xml:space="preserve"
+       style="font-size:85.8507px;fill:#ffffff;fill-opacity:1;stroke-width:2.00862"
+       x="159.5731"
+       y="198.78352"
+       id="text10"
+       transform="scale(0.96892511,1.0320715)"><tspan
+         sodipodi:role="line"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:85.8507px;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;text-anchor:middle;fill:#ffffff;stroke-width:2.00862"
+         x="159.5731"
+         y="198.78352"
+         id="tspan11">VP.</tspan></text>
+    <rect
+       style="fill:#ffffff;fill-opacity:1;stroke-width:0.251628"
+       id="rect24"
+       width="134.78561"
+       height="19.418596"
+       x="83.417488"
+       y="-232.67958"
+       transform="scale(1,-1)" />
+  </g>
 </svg>

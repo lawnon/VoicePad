@@ -5,10 +5,19 @@ namespace VoicePad.View;
 
 public partial class VoicePadPage : ContentPage
 {
+    VoicePadViewModel _viewModel;
     public VoicePadPage(VoicePadViewModel viewModel)
     {
-        InitializeComponent(); 
+        InitializeComponent();
+        _viewModel = viewModel;
         BindingContext = viewModel;
+    }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+
+        _viewModel.LoadNotesCommand.Execute(this);
     }
 }
 

@@ -9,12 +9,11 @@
 
     <Grid ColumnDefinitions="*,*,*"
           ColumnSpacing="5"
-          RowDefinitions="0.9*,0.1*"
           RowSpacing="0"
           BackgroundColor="AliceBlue">
 
         <Editor Text="{Binding Content }"
-                BackgroundColor="Beige"
+                BackgroundColor="{Binding EditColor}"
                 Grid.Row="0"
                 Grid.Column="0"
                 Grid.ColumnSpan="3"
@@ -26,31 +25,36 @@
                 IsEnabled="{Binding IsNotBusy}"
                 BackgroundColor="{x:StaticResource Primary}"
                 Command="{Binding SaveNoteCommand}"
+                VerticalOptions="End"
+                HeightRequest="{Binding ButtonHeight}"
                 Margin="8"
-                Grid.Row="1"
                 Grid.Column="0"/>
 
         <ImageButton Source="voice_recorder_svgrepo_com.svg"
                      IsEnabled="{Binding IsNotBusy }"
                      Command="{Binding VoiceToTextCommand}"
+                     VerticalOptions="End"
+                     HeightRequest="{Binding ButtonHeight}"
                      Margin="8"
-                     Grid.Row="1"
                      Grid.Column="1"/>
 
-        <Button Text="Edit" 
+        <Button Text="{Binding Edit}"
                 IsEnabled="{Binding IsNotBusy}"
-                Command="{Binding ToggelEditCommand}"
+                Command="{Binding ToggelEditorCommand}"
                 BackgroundColor="{x:StaticResource Primary}"
+                VerticalOptions="End"
+                HeightRequest="{Binding ButtonHeight}"
                 Margin="8"
-                Grid.Row="1"
-                Grid.Column="2"/>
-        
+                Grid.Column="2">
+            
+        </Button>
+
         <ActivityIndicator IsVisible="{Binding IsBusy}"
                            IsRunning="{Binding IsBusy}"
                            HorizontalOptions="FillAndExpand"
                            VerticalOptions="CenterAndExpand"
                            Grid.ColumnSpan="2"
                            Grid.RowSpan="2"/>
-        
+
     </Grid>
 </ContentPage>

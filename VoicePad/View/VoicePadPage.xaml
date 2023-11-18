@@ -9,7 +9,7 @@
 
     <RefreshView IsRefreshing="{Binding IsLoading}"
                  Command="{Binding LoadNotesCommand}"
-                 BackgroundColor="LightGreen">
+                 BackgroundColor="Transparent">
 
         <Grid ColumnDefinitions="*"
               ColumnSpacing="5"
@@ -17,29 +17,46 @@
               RowSpacing="0"
               BackgroundColor="AliceBlue">
 
-            <CollectionView BackgroundColor="red"
-                            ItemsSource="{Binding Notes}"
-                            SelectionMode="None">
+            <CollectionView ItemsSource="{Binding Notes}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding SelectedNote}">
 
+                <CollectionView.EmptyView>
+                    
+                    <ActivityIndicator 
+                        IsVisible="{Binding IsBusy}"
+                        IsRunning="{Binding IsBusy}"
+                        HorizontalOptions="FillAndExpand"
+                        VerticalOptions="CenterAndExpand"/>
+                    
+                </CollectionView.EmptyView>
 
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="model:Note">
-                        <Grid Padding="1">
+                        <Grid Padding="5">
                             <Frame HeightRequest="100"
                                    Padding="0"
                                    IsEnabled="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=IsNotBusy}">
 
-                                <Frame.GestureRecognizers>
-                                    <TapGestureRecognizer CommandParameter="{Binding .}"
-                                                      Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=GotoNoteCommand}"/>
-                                </Frame.GestureRecognizers>
-
                                 <Grid Padding="5"
                                       ColumnSpacing="5"
                                       ColumnDefinitions="60,*"
-                                      RowDefinitions="0.3*, 0.2*, 0.2*">
+                                      RowDefinitions="0.4*, 0.2*, 0.2*">
 
-                                    <Image Source="note_text_svgrepo_com.png"
+                                    <Grid.GestureRecognizers>
+
+                                        <TapGestureRecognizer
+                                            CommandParameter="{Binding .}"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=SelectNoteCommand}"/>
+
+                                        <TapGestureRecognizer
+                                            CommandParameter="{Binding .}"
+                                            NumberOfTapsRequired="2"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=GotoNoteCommand}"/>
+
+                                    </Grid.GestureRecognizers>
+
+                                    <Image Source="note_text_svgrepo_com.svg"
                                            Aspect="AspectFit"
                                            Grid.Column="0"
                                            Grid.RowSpan="3"/>
@@ -55,16 +72,13 @@
                 </CollectionView.ItemTemplate>
             </CollectionView>
 
-            <Button Text="Create Note" 
-                Command="{Binding GotoNoteCommand}"
-                IsEnabled="{Binding IsNotBusy}"
-                BackgroundColor="{x:StaticResource Primary}"
-                VerticalOptions="EndAndExpand"
-                HorizontalOptions="CenterAndExpand" 
-                HeightRequest="60"
-                WidthRequest="200"
-                Margin="8"
-                CornerRadius="20"/>
+            <ImageButton Command="{Binding GotoNoteCommand}"
+                         IsEnabled="{Binding IsNotBusy}"
+                         Source="create_note_svgrepo_com"   
+                         VerticalOptions="EndAndExpand"
+                         HorizontalOptions="CenterAndExpand" 
+                         HeightRequest="70"
+                         WidthRequest="70"/>
 
         </Grid>
     </RefreshView>
