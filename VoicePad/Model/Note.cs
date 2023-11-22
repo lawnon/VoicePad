@@ -7,7 +7,7 @@
 public class Note
 {
     #region private members
-    readonly int _hashID;
+    long _hashID;
 
     string _path;
     string _titel = "";
@@ -52,7 +52,7 @@ public class Note
         _timeStamp = DateTime.Now.ToString();
     }
 
-    public int HashID { get { return _hashID; } }
+    public long HashID { get { return _hashID; } set { _hashID = value; } }
     public string Path { get { return _path; } set { _path = value; } }
     public string Titel { get { return _titel; } set { _titel = value; } } 
     public string Image { get { return _image; } set { _image = value; } }

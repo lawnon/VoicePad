@@ -78,7 +78,7 @@ public class VoicePadViewModel : BaseViewModel
             foreach (var note in notes)
                 Notes.Add(note);
         }
-        catch (Exception ex)
+        catch (NullReferenceException ex)
         {
             Debug.WriteLine(ex);
             await Shell.Current.DisplayAlert(

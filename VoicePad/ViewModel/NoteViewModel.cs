@@ -126,12 +126,14 @@ public class NoteViewModel : BaseViewModel
             {
                 if (Content is not null)
                 {
-                    await _noteService.SaveNote(Content);
+                    Note = await _noteService.SaveNote(Content);
+                    OnPropertyChanged(nameof(Note));
                 }
             }
             else
             {
-                await _noteService.SaveNote(Note.Path, Content);
+                Note = await _noteService.SaveNote(Note.Path, Content);
+                OnPropertyChanged(nameof(Note));
             }
 
         }
@@ -201,9 +203,7 @@ public class NoteViewModel : BaseViewModel
         }
         catch (Exception ex)
         {
-            Debug.WriteLine(ex);
-            await Shell.Current.DisplayAlert(
-                "Error", $"Unable to Delete Note [{ex.Message}]", "OK");
+            await HandleException(ex);
         }
         finally
         {

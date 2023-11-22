@@ -19,5 +19,11 @@ public partial class VoicePadPage : ContentPage
 
         _viewModel.LoadNotesCommand.Execute(this);
     }
+
+    protected override void OnNavigatedTo(NavigatedToEventArgs args)
+    {
+        base.OnNavigatedTo(args);
+
+    }
 }
 

@@ -63,7 +63,9 @@ public class BaseViewModel : INotifyPropertyChanged
         string title = "Error",
         string cancel = "OK")
     {
+        Debug.WriteLine("========================================================");
         Debug.WriteLine(ex);
+        Debug.WriteLine("========================================================");
         await Shell.Current.DisplayAlert(
             title, $"Unable to Save Notes to Device [{ex.Message}]", cancel);
     }

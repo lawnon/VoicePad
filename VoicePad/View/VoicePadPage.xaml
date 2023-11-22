@@ -61,9 +61,9 @@
                                            Grid.Column="0"
                                            Grid.RowSpan="3"/>
 
-                                    <Label Padding="5" Grid.Column="1" Grid.Row="0" Text="{Binding Titel}" FontSize="18" BackgroundColor="AliceBlue"/>
-                                    <Label Padding="5" Grid.Column="1" Grid.Row="1" Text="{Binding TimeStamp, StringFormat='Modified:    {0}'}" FontSize="11" BackgroundColor="AliceBlue"/>
-                                    <Label Padding="5" Grid.Column="1" Grid.Row="2" Text="{Binding Discription}" FontSize="12" BackgroundColor="Transparent"/>
+                                    <Label Padding="5" Grid.Column="1" Grid.Row="0" Text="{Binding Titel}" FontSize="16" BackgroundColor="AliceBlue"/>
+                                    <Label Padding="5" Grid.Column="1" Grid.Row="1" Text="{Binding TimeStamp, StringFormat='Modified:    {0}'}" FontSize="8" BackgroundColor="AliceBlue"/>
+                                    <Label Padding="5" Grid.Column="1" Grid.Row="2" Text="{Binding Discription}" FontSize="10" BackgroundColor="Transparent"/>
 
                                 </Grid>
                             </Frame>
