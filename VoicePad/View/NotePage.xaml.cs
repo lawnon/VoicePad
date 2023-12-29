@@ -17,7 +17,7 @@ public partial class  NotePage: ContentPage
     {
         base.OnNavigatedTo(args);
 
-        _viewModel.LoadNoteContentCommand.Execute(this);
+        _viewModel.LoadNoteContentCommand.Execute(args);
     }
 
     protected override void OnSizeAllocated(double width, double height)
@@ -29,8 +29,8 @@ public partial class  NotePage: ContentPage
 
     protected override void OnNavigatingFrom(NavigatingFromEventArgs args)
     {
-        _viewModel.SaveNoteCommand.Execute(this);
-
         base.OnNavigatingFrom(args);
+
+        _viewModel.SaveCommand.Execute(args);
     }
 }

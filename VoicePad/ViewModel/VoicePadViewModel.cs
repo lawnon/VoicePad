@@ -1,4 +1,4 @@
-using System.Collections;
+using System.Reflection.Metadata.Ecma335;
 using VoicePad.Model;
 using VoicePad.Services;
 using VoicePad.View;
@@ -9,6 +9,7 @@ public class VoicePadViewModel : BaseViewModel
 {
     NoteServices _noteService;
     Note _selectedNote = null;
+    int _selectedId;
 
     public Note SelectedNote
     {
@@ -23,7 +24,10 @@ public class VoicePadViewModel : BaseViewModel
         }
     }
 
-    public ObservableCollection<Note> Notes { get; } = new();
+    public ObservableCollection<Note> Notes
+    {
+        get;
+    } = new();
 
     public VoicePadViewModel(NoteServices service)
     {
@@ -32,57 +36,32 @@ public class VoicePadViewModel : BaseViewModel
 
         GotoNoteCommand = new Command<Note>(async (note) => await GotoNoteAsync(note));
         LoadNotesCommand = new Command(async () => await LoadNotesAsync());
-        SelectNoteCommand = new Command<Note>((note) => SelectNote(note));
+        DeleteNoteCommand = new Command<Note>(async (note) => await DeleteNote(note));
     }
 
     public Command GotoNoteCommand { get; }
 
     public Command LoadNotesCommand { get; }
 
-    public Command OnSwipeCommand { get; }
+    public Command DeleteNoteCommand { get; }
 
-    public Command SelectNoteCommand { get; }
-
-    async Task GotoNoteAsync(Note note)
+    public void Load()
     {
         if (IsBusy)
+        {
             return;
-
-        IsBusy = true;
-
-        if (note is null)
-            note = new Note();
-
-        await Shell.Current.GoToAsync($"{nameof(NotePage)}",
-            new Dictionary<string, object>
-            {
-                {"Note", note }
-            });
-
-        IsBusy = false;
-    }
-
-    async Task LoadNotesAsync()
-    {
-        if (IsBusy is true)
-            return;
+        }
 
         try
         {
             IsBusy = true;
-            var notes = await _noteService.LoadNotes();
 
-            if (Notes.Count != 0)
-                Notes.Clear();
+            _noteService.Load();
 
-            foreach (var note in notes)
-                Notes.Add(note);
         }
-        catch (NullReferenceException ex)
+        catch (Exception ex)
         {
-            Debug.WriteLine(ex);
-            await Shell.Current.DisplayAlert(
-                "Error!", $"Unable to Load Notes from Device [{ex.Message}]", "OK");
+            //HandleException(ex);
         }
         finally
         {
@@ -91,13 +70,28 @@ public class VoicePadViewModel : BaseViewModel
         }
     }
 
-    async Task OnSwipedAsync(Note note)
+    async Task GotoNoteAsync(Note note)
     {
-        if (IsBusy is true)
+        if (IsBusy)
+        {
             return;
+        }
+
         try
         {
+
             IsBusy = true;
+
+            if (note is null)
+            {
+                note = new Note();
+            }
+
+            await Shell.Current.GoToAsync($"{nameof(NotePage)}",
+                new Dictionary<string, object>
+                {
+                    {"Note", note }
+                });
         }
         catch (Exception ex)
         {
@@ -107,10 +101,68 @@ public class VoicePadViewModel : BaseViewModel
         {
             IsBusy = false;
         }
+
     }
 
-    void SelectNote(Note note)
+    async Task LoadNotesAsync()
     {
-        SelectedNote = note;
+        if (IsBusy)
+        {
+            return;
+        }
+
+        try
+        {
+            IsBusy = true;
+            var notes = await _noteService.LoadAsync();
+
+            if (Notes.Count != 0)
+            {
+                Notes.Clear();
+            }
+
+            foreach (var note in notes.Values)
+            {
+                Notes.Add(note);
+            }
+        }
+        catch (Exception ex)
+        {
+            await HandleException(ex);
+        }
+        finally
+        {
+            IsBusy = false;
+            IsLoading = false;
+        }
+    }
+
+    async Task DeleteNote(Note note)
+    {
+        if (IsBusy)
+            return;
+
+        try
+        {
+            IsBusy = true;
+            if (note.Path is not null)
+            {
+                if(_noteService.DeleteNote(note.Path, note.HashID))
+                {
+                    Notes.Remove(note);
+                }
+
+            }
+
+
+        }
+        catch (Exception ex)
+        {
+            await HandleException(ex);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
     }
 }

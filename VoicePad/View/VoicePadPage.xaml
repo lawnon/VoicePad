@@ -1,62 +1,83 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:model="clr-namespace:VoicePad.Model"
-             xmlns:viewModel="clr-namespace:VoicePad.ViewModel"
-             x:DataType="viewModel:VoicePadViewModel"
-             Title="{Binding Title}"
-             x:Class="VoicePad.View.VoicePadPage">
+<ContentPage 
+    x:Class="VoicePad.View.VoicePadPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:model="clr-namespace:VoicePad.Model"
+    xmlns:viewModel="clr-namespace:VoicePad.ViewModel"
+    xmlns:cells="clr-namespace:VoicePad.Cells"
+    x:DataType="viewModel:VoicePadViewModel"
+    Title="{Binding Title}">
 
-    <RefreshView IsRefreshing="{Binding IsLoading}"
-                 Command="{Binding LoadNotesCommand}"
-                 BackgroundColor="Transparent">
+    <Grid ColumnDefinitions="*"
+          ColumnSpacing="5"
+          RowDefinitions="*"
+          RowSpacing="0"
+          BackgroundColor="AliceBlue">
 
-        <Grid ColumnDefinitions="*"
-              ColumnSpacing="5"
-              RowDefinitions="*"
-              RowSpacing="0"
-              BackgroundColor="AliceBlue">
+        <RefreshView IsRefreshing="{Binding IsLoading}"
+                     Command="{Binding LoadNotesCommand}"
+                     BackgroundColor="Transparent">
 
             <CollectionView ItemsSource="{Binding Notes}"
                             SelectionMode="Single"
                             SelectedItem="{Binding SelectedNote}">
 
                 <CollectionView.EmptyView>
-                    
+
                     <ActivityIndicator 
                         IsVisible="{Binding IsBusy}"
                         IsRunning="{Binding IsBusy}"
                         HorizontalOptions="FillAndExpand"
                         VerticalOptions="CenterAndExpand"/>
-                    
+
                 </CollectionView.EmptyView>
 
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="model:Note">
-                        <Grid Padding="5">
+                        <ContentView Content="{
+                            OnPlatform WinUI={cells:NoteCard}, 
+                            Default={cells:SwipNoteCard}}"/>
+
+                        <!--<SwipeView>
+                        -->
+                        <!--<SwipeView.RightItems>
+                                <SwipeItems SwipeBehaviorOnInvoked="Close">
+                                    <SwipeItem Text="Delete"
+                                               CommandParameter="{Binding .}"
+                                               Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=DeleteNoteCommand}"/>
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+                            
+                            <SwipeView.LeftItems>
+                                <SwipeItems SwipeBehaviorOnInvoked="Auto">
+                                    <SwipeItem Text="Open"
+                                               CommandParameter="{Binding .}"
+                                               Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=GotoNoteCommand}"/>
+                                </SwipeItems>    
+                            </SwipeView.LeftItems>-->
+                        <!--
+
+                        <Grid Padding="2">
                             <Frame HeightRequest="100"
                                    Padding="0"
                                    IsEnabled="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=IsNotBusy}">
+
+                                <Frame.GestureRecognizers>
+
+                                    <TapGestureRecognizer
+                                        NumberOfTapsRequired="2"
+                                        CommandParameter="{Binding .}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=GotoNoteCommand}"/>
+
+                                </Frame.GestureRecognizers>
 
                                 <Grid Padding="5"
                                       ColumnSpacing="5"
                                       ColumnDefinitions="60,*"
                                       RowDefinitions="0.4*, 0.2*, 0.2*">
 
-                                    <Grid.GestureRecognizers>
-
-                                        <TapGestureRecognizer
-                                            CommandParameter="{Binding .}"
-                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=SelectNoteCommand}"/>
-
-                                        <TapGestureRecognizer
-                                            CommandParameter="{Binding .}"
-                                            NumberOfTapsRequired="2"
-                                            Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=GotoNoteCommand}"/>
-
-                                    </Grid.GestureRecognizers>
-
-                                    <Image Source="note_text_svgrepo_com.svg"
+                                    <Image Source="note_text_svgrepo_com.png"
                                            Aspect="AspectFit"
                                            Grid.Column="0"
                                            Grid.RowSpan="3"/>
@@ -68,18 +89,19 @@
                                 </Grid>
                             </Frame>
                         </Grid>
+                        </SwipeView>-->
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
+        </RefreshView>
 
-            <ImageButton Command="{Binding GotoNoteCommand}"
-                         IsEnabled="{Binding IsNotBusy}"
-                         Source="create_note_svgrepo_com"   
-                         VerticalOptions="EndAndExpand"
-                         HorizontalOptions="CenterAndExpand" 
-                         HeightRequest="70"
-                         WidthRequest="70"/>
+        <ImageButton Command="{Binding GotoNoteCommand}"
+                     IsEnabled="{Binding IsNotBusy}"
+                     Source="create_note_svgrepo_com.png"   
+                     VerticalOptions="EndAndExpand"
+                     HorizontalOptions="CenterAndExpand" 
+                     HeightRequest="70"
+                     WidthRequest="70"/>
 
-        </Grid>
-    </RefreshView>
+    </Grid>
 </ContentPage>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<SwipeView
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModel="clr-namespace:VoicePad.ViewModel"
+    xmlns:models="clr-namespace:VoicePad.Model"
+    xmlns:cells="clr-namespace:VoicePad.Cells"
+    x:Class="VoicePad.Cells.SwipNoteCard"
+    x:DataType="models:Note">
+    
+    <SwipeView.RightItems>
+    <SwipeItems SwipeBehaviorOnInvoked="Close">
+        <SwipeItem Text="Delete"
+                       CommandParameter="{Binding .}"
+                       Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=DeleteNoteCommand}"/>
+    </SwipeItems>
+    </SwipeView.RightItems>
+
+    <SwipeView.LeftItems>
+        <SwipeItems SwipeBehaviorOnInvoked="Auto">
+            <SwipeItem Text="Open"
+                       CommandParameter="{Binding .}"
+                       Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=GotoNoteCommand}"/>
+        </SwipeItems>
+    </SwipeView.LeftItems>
+    
+    <cells:NoteCard/>
+</SwipeView>

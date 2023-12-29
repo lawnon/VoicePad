@@ -1,9 +1,4 @@
-﻿using Microsoft.Maui.Storage;
-using System;
-using System.Collections;
-using System.Formats.Asn1;
-using System.Security.Cryptography.X509Certificates;
-using VoicePad.Libs;
+﻿using VoicePad.Libs;
 using VoicePad.Model;
 
 namespace VoicePad.Services;
@@ -14,16 +9,19 @@ public class NoteServices
     string _dataDir = FileSystem.Current.AppDataDirectory;
     string _cachDir = FileSystem.Current.CacheDirectory;
 
-    public async Task<IEnumerable<Note>> LoadNotes()
+    public NoteServices(){ Load(); }
+     
+    public async Task<Dictionary<long, Note>> LoadAsync()
     {
         var fileList = Directory.GetFiles(_dataDir, "*vpd");
 
         if (fileList.Length <= 0)
-            return _noteDict.Values;
+        {
+            return _noteDict;
+        }
 
-        if (_noteDict.Count >= 0)
-            _noteDict.Clear();
-             
+        _noteDict.Clear();
+
         foreach (var file in fileList)
         {
             var memory = new Memory<byte>(new byte[255]);
@@ -35,33 +33,103 @@ public class NoteServices
 
             await stream.FlushAsync();
             await stream.DisposeAsync();
+        } 
+
+        return _noteDict;
+    }
+
+    public Dictionary<long, Note> Load()
+    {
+        var fileList = Directory.GetFiles(_dataDir, "*vpd");
+
+        if (fileList.Length <= 0)
+        {
+            return _noteDict;
         }
 
-        return _noteDict.Values;
+        _noteDict.Clear();
+
+        foreach (var file in fileList)
+        {
+            var span = new Span<byte>(new byte[255]);
+            var stream = new FileStream(file, FileMode.Open);
+
+            stream.Read(span);
+
+            UpdateNotes(file, Encoding.UTF8.GetString(span));
+
+            stream.Flush();
+            stream.Dispose();
+        }
+
+        return _noteDict;
     }
 
-    public async Task<Note> SaveNote(string fileContent)
+    public async Task<Note> SaveAndUpdateAsync(
+        string fileContent,
+        string filePath = "",
+        FileMode mode = FileMode.Open)
     {
-        string path = Utils.GetPathID(_dataDir);
+        string path;
 
-        if (File.Exists(path))
-            return null;
+        if (filePath != "")
+        {
+            path = filePath;
+            if (!File.Exists(path))
+            {
+                return null;
+            }
+        }
+        else
+        {
+            path = Utils.GetPathID(_dataDir);
+            if (File.Exists(path))
+            {
+                return null;
+            }
+        }
 
-        return await SaveNote(path, fileContent, FileMode.Create);
-    }
-
-    public async Task<Note> SaveNote(string filePath, string fileContent, FileMode mode = FileMode.Open)
-    {
-        var stream = new FileStream(filePath, mode);
+        var stream = new FileStream(path, mode);
         var memory = new ReadOnlyMemory<byte>(Encoding.UTF8.GetBytes(fileContent));
 
         await stream.WriteAsync(memory);
         await stream.DisposeAsync();
 
-        return UpdateNotes(filePath, fileContent);
+        return UpdateNotes(path, fileContent);
     }
 
-    public async Task<string> LoadNoteContent(string filePath)
+    public async Task SaveAsync(
+        string fileContent,
+        string filePath = "",
+        FileMode mode = FileMode.Open)
+    {
+        string path;
+
+        if (filePath != "")
+        {
+            path = filePath;
+            if (!File.Exists(path))
+            {
+                return;
+            }
+        }
+        else
+        {
+            path = Utils.GetPathID(_dataDir);
+            if (File.Exists(path))
+            {
+                return;
+            }
+        }
+
+        var stream = new FileStream(path, mode);
+        var memory = new ReadOnlyMemory<byte>(Encoding.UTF8.GetBytes(fileContent));
+
+        await stream.WriteAsync(memory);
+        await stream.DisposeAsync();
+    }
+
+    public async Task<string> LoadContentAsync(string filePath)
     {
         if (!File.Exists(filePath))
             return null;
@@ -75,7 +143,7 @@ public class NoteServices
         return Encoding.UTF8.GetString(memory.ToArray());
     }
 
-    public bool DeleteNote(string filePath)
+    public bool DeleteNote(string filePath, long hashID)
     {
         if (File.Exists(filePath))
         {
@@ -98,8 +166,7 @@ public class NoteServices
             TimeStamp = File.GetLastWriteTime(path).ToString()
         };
 
-        if (
-            _noteDict.Keys.Contains(note.HashID))
+        if (_noteDict.Keys.Contains(note.HashID))
         {
             _noteDict[note.HashID] = note;
         }

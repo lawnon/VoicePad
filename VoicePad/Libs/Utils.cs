@@ -43,7 +43,7 @@ public static class Utils
     {
         StringBuilder header = new StringBuilder(String.Empty);
         String tmptext = GetSubString(text, initialIndex, length);
-        String[] lines = tmptext.Split(Environment.NewLine);
+        String[] lines = tmptext.Split('\r','\n');
 
         if (lines.Length <= 0)
         {
@@ -124,10 +124,7 @@ public static class Utils
 
         if (tmptext.Length != 0)
         {
-            if (tmptext.Substring(0, 1) == System.Environment.NewLine)
-            {
-                tmptext = tmptext.Remove(0, 1);
-            }
+            return tmptext.Replace('\r', ' ').Trim();
         }
 
         return $"{tmptext}";

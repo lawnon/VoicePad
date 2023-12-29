@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Grid 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewModel="clr-namespace:VoicePad.ViewModel"
+    xmlns:models="clr-namespace:VoicePad.Model"
+    x:Class="VoicePad.Cells.NoteCard"
+    x:DataType="models:Note"
+    Padding="2">
+
+    <Frame 
+        HeightRequest="100"
+        Padding="0"
+        IsEnabled="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=IsNotBusy}">
+
+        <Frame.GestureRecognizers>
+
+            <TapGestureRecognizer
+                NumberOfTapsRequired="2"
+                CommandParameter="{Binding .}"
+                Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=GotoNoteCommand}"/>
+
+        </Frame.GestureRecognizers>
+
+        <Grid 
+            Padding="5"
+            ColumnSpacing="5"
+            ColumnDefinitions="60,*"
+            RowDefinitions="0.4*, 0.2*, 0.2*">
+
+            <Image
+                Source="note_text_svgrepo_com.png"
+                Aspect="AspectFit"
+                Grid.Column="0"
+                Grid.RowSpan="3"/>
+
+            <Label Padding="5" Grid.Column="1" Grid.Row="0" Text="{Binding Titel}" FontSize="16" BackgroundColor="AliceBlue"/>
+            <Label Padding="5" Grid.Column="1" Grid.Row="1" Text="{Binding TimeStamp, StringFormat='Modified:    {0}'}" FontSize="8" BackgroundColor="AliceBlue"/>
+            <Label Padding="5" Grid.Column="1" Grid.Row="2" Text="{Binding Discription}" FontSize="10" BackgroundColor="Transparent"/>
+
+        </Grid>
+    </Frame>
+</Grid>

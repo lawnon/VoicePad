@@ -9,21 +9,15 @@ public partial class VoicePadPage : ContentPage
     public VoicePadPage(VoicePadViewModel viewModel)
     {
         InitializeComponent();
-        _viewModel = viewModel;
         BindingContext = viewModel;
-    }
-
-    protected override void OnAppearing()
-    {
-        base.OnAppearing();
-
-        _viewModel.LoadNotesCommand.Execute(this);
+        _viewModel = viewModel;
     }
 
     protected override void OnNavigatedTo(NavigatedToEventArgs args)
     {
         base.OnNavigatedTo(args);
 
+        _viewModel.LoadNotesCommand.Execute(null);
     }
 }
 

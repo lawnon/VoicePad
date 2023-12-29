@@ -31,21 +31,21 @@ public class NoteViewModel : BaseViewModel
                     throttling the intake air, the diesel engine relies on altering the amount of 
                     fuel that is injected, and the air-fuel ratio is usually high.";*/
 
-    public Command SaveNoteCommand { get; }
+    public Command SaveAndUpdateCommand { get; }
+    public Command SaveCommand { get; }
     public Command VoiceToTextCommand { get; }
     public Command LoadNoteContentCommand { get; }
     public Command ToggelEditorCommand { get; }
-    public Command DeleteNoteCommand { get; }
 
     public NoteViewModel(NoteServices service)
     {
         Title = "VoicePad Note";
         _noteService = service;
 
-        SaveNoteCommand = new Command(async () => await SaveNoteAsync());
+        SaveAndUpdateCommand = new Command(async () => await SaveAndUpdateAsync());
+        SaveCommand = new Command(async () => await SaveAsync());
         VoiceToTextCommand = new Command(async () => await VoiceToTextAsync());
         LoadNoteContentCommand = new Command(async () => await LoadNoteContentAsync());
-        DeleteNoteCommand = new Command(async () => await DeleteNote());
         ToggelEditorCommand = new Command(ToggelEditor);
     }
 
@@ -113,10 +113,50 @@ public class NoteViewModel : BaseViewModel
         }
     }
 
-    async Task SaveNoteAsync()
+    async Task SaveAndUpdateAsync()
     {
         if (IsBusy)
+        {
             return;
+        }
+
+        try
+        {
+             IsBusy = true;
+
+            if (Note.Path is null)
+            {
+                if (Content is not null)
+                {
+                    Note = await _noteService.SaveAndUpdateAsync(
+                        Content, 
+                        mode: FileMode.OpenOrCreate);
+                    OnPropertyChanged(nameof(Note));
+                }
+            }
+            else
+            {
+                Note = await _noteService.SaveAndUpdateAsync(Content, Note.Path);
+                OnPropertyChanged(nameof(Note));
+            }
+
+        }
+        catch (Exception ex)
+        {
+            await HandleException(ex);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    async Task SaveAsync()
+    {
+        if (IsBusy)
+        {
+            return;
+        }
 
         try
         {
@@ -126,13 +166,15 @@ public class NoteViewModel : BaseViewModel
             {
                 if (Content is not null)
                 {
-                    Note = await _noteService.SaveNote(Content);
+                    await _noteService.SaveAsync(
+                        Content,
+                        mode: FileMode.OpenOrCreate);
                     OnPropertyChanged(nameof(Note));
                 }
             }
             else
             {
-                Note = await _noteService.SaveNote(Note.Path, Content);
+                await _noteService.SaveAsync(Content, Note.Path);
                 OnPropertyChanged(nameof(Note));
             }
 
@@ -175,31 +217,8 @@ public class NoteViewModel : BaseViewModel
         try
         {
             IsBusy = true;
-            Content = await _noteService.LoadNoteContent(Note.Path);
+            Content = await _noteService.LoadContentAsync(Note.Path);
 
-        }
-        catch (Exception ex)
-        {
-            await HandleException(ex);
-        }
-        finally
-        {
-            IsBusy = false;
-        }
-    }
-
-    async Task DeleteNote()
-    {
-        if (IsBusy)
-            return;
-
-        try
-        {
-            IsBusy = true;
-            if (Note.Path is not null)
-                _noteService.DeleteNote(Note.Path);
-
-            await Shell.Current.GoToAsync("../");
         }
         catch (Exception ex)
         {

@@ -24,13 +24,13 @@
         <Button Text="Save" 
                 IsEnabled="{Binding IsNotBusy}"
                 BackgroundColor="{x:StaticResource Primary}"
-                Command="{Binding SaveNoteCommand}"
+                Command="{Binding SaveAndUpdateCommand}"
                 VerticalOptions="End"
                 HeightRequest="{Binding ButtonHeight}"
                 Margin="8"
                 Grid.Column="0"/>
 
-        <ImageButton Source="voice_recorder_svgrepo_com.svg"
+        <ImageButton Source="voice_recorder_svgrepo_com.png"
                      IsEnabled="{Binding IsNotBusy }"
                      Command="{Binding VoiceToTextCommand}"
                      VerticalOptions="End"
