@@ -15,12 +15,16 @@ public class NoteServices
     {
         var fileList = Directory.GetFiles(_dataDir, "*vpd");
 
+        if(_noteDict.Count >= 0)
+        {
+            _noteDict.Clear();
+        }
+
         if (fileList.Length <= 0)
         {
             return _noteDict;
         }
 
-        _noteDict.Clear();
 
         foreach (var file in fileList)
         {

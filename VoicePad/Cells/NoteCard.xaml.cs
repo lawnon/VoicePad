@@ -1,6 +1,6 @@
 namespace VoicePad.Cells;
 
-public partial class NoteCard : Grid
+public partial class NoteCard : Frame
 {
 	public NoteCard()
 	{

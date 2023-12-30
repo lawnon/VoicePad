@@ -10,17 +10,21 @@
     
     <SwipeView.RightItems>
     <SwipeItems SwipeBehaviorOnInvoked="Close">
-        <SwipeItem Text="Delete"
-                       CommandParameter="{Binding .}"
-                       Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=DeleteNoteCommand}"/>
+        <SwipeItem 
+            Text="Delete"
+            BackgroundColor="{StaticResource Secondary}"
+            CommandParameter="{Binding .}"
+            Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=DeleteNoteCommand}"/>
     </SwipeItems>
     </SwipeView.RightItems>
 
     <SwipeView.LeftItems>
-        <SwipeItems SwipeBehaviorOnInvoked="Auto">
-            <SwipeItem Text="Open"
-                       CommandParameter="{Binding .}"
-                       Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=GotoNoteCommand}"/>
+        <SwipeItems SwipeBehaviorOnInvoked="Close">
+            <SwipeItem 
+                Text="Open"
+                BackgroundColor="{StaticResource Primary}"
+                CommandParameter="{Binding .}"
+                Command="{Binding Source={RelativeSource AncestorType={x:Type viewModel:VoicePadViewModel}},Path=GotoNoteCommand}"/>
         </SwipeItems>
     </SwipeView.LeftItems>
     
