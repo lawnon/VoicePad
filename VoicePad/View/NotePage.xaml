@@ -12,14 +12,20 @@
           RowSpacing="0"
           BackgroundColor="AliceBlue">
 
-        <Editor Text="{Binding Content }"
-                BackgroundColor="{Binding EditColor}"
-                 Grid.Row="0"
-                Grid.Column="0"
-                Grid.ColumnSpan="3"
-                IsReadOnly="{Binding IsReadOnly}">
-
-        </Editor>
+        <ScrollView x:Name="_svEditor"
+                    Grid.Row="0"
+                    Grid.Column="0"
+                    Grid.ColumnSpan="3"
+                    VerticalScrollBarVisibility="Always"
+                    Padding="0">
+            
+            <Editor x:Name="_editor"
+                    Text="{Binding Content }"
+                    BackgroundColor="{Binding EditColor}"
+                    IsReadOnly="{Binding IsReadOnly}"/>
+        
+        </ScrollView>
+            
 
         <Button Text="Save" 
                 IsEnabled="{Binding IsNotBusy}"
@@ -46,15 +52,15 @@
                 HeightRequest="{Binding ButtonHeight}"
                 Margin="8"
                 Grid.Column="2">
-            
+
         </Button>
 
         <ActivityIndicator IsVisible="{Binding IsBusy}"
                            IsRunning="{Binding IsBusy}"
                            HorizontalOptions="FillAndExpand"
                            VerticalOptions="CenterAndExpand"
-                           Grid.ColumnSpan="2"
-                           Grid.RowSpan="2"/>
+                           Grid.ColumnSpan="3"
+                           Grid.RowSpan="1"/>
 
     </Grid>
 </ContentPage>

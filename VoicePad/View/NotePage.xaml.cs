@@ -13,17 +13,10 @@ public partial class  NotePage: ContentPage
 		BindingContext = _viewModel;
 	}
 
-    protected override void OnNavigatedTo(NavigatedToEventArgs args)
-    {
-        base.OnNavigatedTo(args);
-
-        _viewModel.LoadNoteContentCommand.Execute(args);
-    }
-
     protected override void OnSizeAllocated(double width, double height)
-    {
+    {        
         base.OnSizeAllocated(width, height);
-
+        
         _viewModel.ButtonHeight = height * 0.07;
     }
 
@@ -32,5 +25,12 @@ public partial class  NotePage: ContentPage
         base.OnNavigatingFrom(args);
 
         _viewModel.SaveCommand.Execute(args);
+    }
+
+    protected async override void OnAppearing()
+    {
+        base.OnAppearing();
+
+        await _viewModel.LoadNoteContentAsync();
     }
 }

@@ -9,8 +9,8 @@ public partial class VoicePadPage : ContentPage
     public VoicePadPage(VoicePadViewModel viewModel)
     {
         InitializeComponent();
-        BindingContext = viewModel;
         _viewModel = viewModel;
+        BindingContext = _viewModel;
     }
 
     protected override void OnNavigatedTo(NavigatedToEventArgs args)
