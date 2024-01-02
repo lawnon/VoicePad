@@ -6,7 +6,7 @@ namespace VoicePad.ViewModel;
 [QueryProperty("Note", "Note")]
 public class NoteViewModel : BaseViewModel
 {
-    Color _editColor = Colors.,Beige;
+    Color _editColor = Colors.Beige;
     NoteServices _noteService;
     bool _isReadOnly = false;
     double _buttonHeight;
